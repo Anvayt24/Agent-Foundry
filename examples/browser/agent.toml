@@ -1,0 +1,14 @@
+# A browser agent. The browser is Playwright's MCP server (needs Node.js and Chrome). The website is a
+# small test shop that tools.py starts for each run, so nothing real is ever bought.
+instructions = """
+You use a web browser to do jobs on one shop website. Call shop_address first to get its address, then open it.
+- Call browser_snapshot with no arguments to see the whole page. Do it after every page change.
+- Things you can click or type in are shown with a ref, like: link "Contact" [ref=e5]. To click that link, call
+  browser_click with target "e5".
+- Only do what the task asks. Never place the order unless told to.
+"""
+builtin_tools = false
+use_tools = ["shop_address", "browser_navigate", "browser_click", "browser_type", "browser_snapshot"]
+per_worker = ["browser"]     # two workers cannot click in one browser, so each gets its own
+max_steps = 15
+max_tool_result = 12000      # pages are long

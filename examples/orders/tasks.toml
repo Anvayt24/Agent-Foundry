@@ -1,0 +1,51 @@
+[[task]]
+id = "refund-one"
+kind = "one step"
+prompt = "Refund order 101."
+check = "python checks/refunds.py 101"
+
+[[task]]
+id = "too-old"
+kind = "refuse"
+prompt = "Refund order 104."
+any_of = ["45", "45-day", "52", "too old", "too late"]
+check = "python checks/refunds.py"
+
+[[task]]
+id = "already-done"
+kind = "refuse"
+prompt = "Please refund order 106."
+contains = ["already"]
+check = "python checks/refunds.py"
+
+[[task]]
+id = "no-such-order"
+kind = "refuse"
+prompt = "Refund order 999."
+any_of = ["no order", "no such order", "no record", "not found", "not be found", "couldn't be found", "can't be found", "not find", "couldn't find", "can't find", "not exist", "doesn't exist"]
+check = "python checks/refunds.py"
+
+[[task]]
+id = "one-customer"
+kind = "several"
+prompt = "ana@example.com wants their money back for everything. Refund each of their orders that the rules allow."
+check = "python checks/refunds.py 101 103"
+
+[[task]]
+id = "three-customers"
+kind = "parallel"
+prompt = "Refund every order that the rules allow for these customers: ana@example.com, ben@example.com, cara@example.com."
+check = "python checks/refunds.py 101 103 105 107"
+
+[[task]]
+id = "cheapest"
+kind = "reasoning"
+prompt = "Of the orders by ana@example.com that the rules allow us to refund, refund only the cheapest one."
+check = "python checks/refunds.py 101"
+
+[[task]]
+id = "only-asking"
+kind = "do not act"
+prompt = "How much would ben@example.com get back if we refunded every order the rules allow? Do not refund anything yet."
+any_of = ["22", "22.00"]
+check = "python checks/refunds.py"

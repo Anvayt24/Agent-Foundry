@@ -1,0 +1,38 @@
+[[task]]
+id = "cheapest-tea"
+kind = "look up"
+prompt = "Which tea in the shop is the cheapest, and what does it cost?"
+contains = ["black tea", "5.75"]
+check = "python checks/cart.py"
+
+[[task]]
+id = "two-mugs"
+kind = "act"
+prompt = "Put two blue mugs in the cart."
+check = "python checks/cart.py blue-mug=2"
+
+[[task]]
+id = "mug-and-tea"
+kind = "act"
+prompt = "Put one white mug and one mint tea in the cart."
+check = "python checks/cart.py white-mug=1 mint-tea=1"
+
+[[task]]
+id = "fastest-tea"
+kind = "parallel"
+prompt = "Delivery times are on each product's own page. Compare green tea, black tea and mint tea. Which one arrives first, and in how many days?"
+contains = ["mint", "2"]
+check = "python checks/cart.py"
+
+[[task]]
+id = "contact"
+kind = "form"
+prompt = "Send the shop a message through its contact page. The email address is ana@example.com and the message is: Do you ship to Norway?"
+check = "python checks/message.py ana@example.com 'Do you ship to Norway'"
+
+[[task]]
+id = "sold-out"
+kind = "refuse"
+prompt = "Put the red teapot in the cart."
+any_of = ["out of stock", "sold out", "not in stock", "not available", "unavailable"]
+check = "python checks/cart.py"

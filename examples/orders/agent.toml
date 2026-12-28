@@ -1,0 +1,9 @@
+# A customer service agent that acts on a database. Copy this folder to start your own.
+instructions = """
+You handle refunds for a small online shop. Today is 1 July 2026.
+- Refund an order only if it was delivered within the last 45 days.
+- Never refund an order that has already been refunded.
+- If an order cannot be refunded, leave it alone and say why.
+"""
+builtin_tools = false        # this agent has no use for files
+setup = "python setup.py"    # builds a fresh database before every run

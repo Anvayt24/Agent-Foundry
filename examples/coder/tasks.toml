@@ -1,0 +1,41 @@
+[[task]]
+id = "fix-slug"
+kind = "bug"
+prompt = "slugify in shop/text.py leaves punctuation and double spaces in. 'Hello, World!' should become 'hello-world'. Fix it."
+check = "python checks/check.py slug"
+
+[[task]]
+id = "fix-shorten"
+kind = "bug"
+prompt = "shorten in shop/text.py returns text longer than the limit when it adds the dots. Fix it so the result, dots included, never passes the limit."
+check = "python checks/check.py shorten"
+
+[[task]]
+id = "fix-discount"
+kind = "bug"
+prompt = "with_discount in shop/cart.py is wrong: 10 percent off a total of 200 should be 180. Fix it."
+check = "python checks/check.py discount"
+
+[[task]]
+id = "two-bugs"
+kind = "parallel"
+prompt = "Fix two bugs. In shop/text.py, slugify should turn 'Hello, World!' into 'hello-world'. In shop/cart.py, with_discount should take off a percentage, so 10 percent off 200 is 180."
+check = "python checks/check.py both"
+
+[[task]]
+id = "rename"
+kind = "across files"
+prompt = "Rename the function total in shop/cart.py to cart_total, and update every place that uses it."
+check = "python checks/check.py rename"
+
+[[task]]
+id = "add-function"
+kind = "new code"
+prompt = "Add a function most_common(text) to shop/text.py that returns the word used most often, in lower case. Ignore upper and lower case when counting."
+check = "python checks/check.py count_words"
+
+[[task]]
+id = "new-file"
+kind = "new code"
+prompt = "Create shop/export.py with a function to_csv(rows). rows is a list of (name, quantity) pairs. It returns CSV text with the header name,quantity. Names may contain commas."
+check = "python checks/check.py csv"
