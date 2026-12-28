@@ -1,0 +1,5 @@
+# search service
+name = "search"
+owner_team = "storefront"
+port = 7070
+queue = "reindex"

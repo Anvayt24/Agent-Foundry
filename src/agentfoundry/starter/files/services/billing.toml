@@ -1,0 +1,5 @@
+# billing service
+name = "billing"
+owner_team = "payments"
+port = 8443
+queue = "invoices"

@@ -1,0 +1,5 @@
+# notify service
+name = "notify"
+owner_team = "platform"
+port = 9090
+queue = "alerts"

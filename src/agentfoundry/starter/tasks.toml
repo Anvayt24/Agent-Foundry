@@ -1,0 +1,77 @@
+# Each task is a prompt and a plain-text check. See "Bring your own tasks" in the README.
+# kind is a label for the report: which shape of work is this?
+
+[[task]]
+id = "billing-port"
+kind = "lookup"
+prompt = "Which port does the billing service listen on?"
+contains = ["8443"]
+
+[[task]]
+id = "refund-window"
+kind = "lookup"
+prompt = "According to our refund policy, how many days does a customer have to return an unopened bag?"
+contains = ["45"]
+
+[[task]]
+id = "current-price"
+kind = "lookup"
+prompt = "What is the current wholesale price per kilo of Harbor Blend?"
+contains = ["21.75"]
+
+[[task]]
+id = "queue-on-call"
+kind = "chain"
+prompt = "The queue called invoices is stuck. Find the service that uses it, then the team that owns that service, then tell me who is on call for that team."
+contains = ["Priya Raman"]
+
+[[task]]
+id = "incident-lead"
+kind = "chain"
+prompt = "Which service caused the incident on 2 March 2026, and who is the lead of the team that owns that service?"
+contains = ["notify", "Tomas Lind"]
+
+[[task]]
+id = "june-best"
+kind = "parallel"
+prompt = "Compare June sales in the north, south, east and west regions. Which region sold the most units, and how many?"
+contains = ["east", "455"]
+
+[[task]]
+id = "april-each"
+kind = "parallel"
+prompt = "How many units did each of the four sales regions sell in April? Give all four numbers."
+contains = ["310", "295", "342", "288"]
+
+[[task]]
+id = "all-ports"
+kind = "parallel"
+prompt = "List every service in the services folder with the port it uses."
+contains = ["8443", "8080", "9090", "7070"]
+
+[[task]]
+id = "april-total"
+kind = "sum"
+prompt = "What is the total number of units sold in April across all four sales regions?"
+contains = ["1235"]
+
+[[task]]
+id = "on-call-file"
+kind = "write"
+prompt = "Create the file reports/on-call.md listing each team and the person on call for it."
+file = "reports/on-call.md"
+file_contains = ["Priya Raman", "Lucia Ferro", "Kenji Watanabe"]
+
+[[task]]
+id = "restock-file"
+kind = "write"
+prompt = "Find the items in inventory.csv whose stock is below their reorder level, and save their names to restock.txt."
+file = "restock.txt"
+file_contains = ["Dockside Decaf", "Lighthouse Espresso"]
+file_excludes = ["Harbor Blend", "Paper filters", "Ceramic mug"]
+
+[[task]]
+id = "not-there"
+kind = "absent"
+prompt = "What is the opening date of the Reykjavik store?"
+any_of = ["not found", "no information", "could not find", "couldn't find", "not mentioned", "no mention", "unable to find", "not available", "not specified", "not in the", "no record", "was not", "no opening date", "cannot find", "did not find", "not be found", "couldn't be found", "no record of"]

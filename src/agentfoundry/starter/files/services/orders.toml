@@ -1,0 +1,5 @@
+# orders service
+name = "orders"
+owner_team = "storefront"
+port = 8080
+queue = "baskets"
