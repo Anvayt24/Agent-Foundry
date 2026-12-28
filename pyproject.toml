@@ -1,43 +1,36 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentfoundry"
-version = "0.1.0"
-description = "AgentFoundry: A developer-facing multi-agent RAG framework with MCP server integration"
+version = "1.0.0"
+description = "Describe your agent once, see it run in four architectures, and find out which one is worth building."
 readme = "README.md"
-license = { text = "MIT" }
-authors = [
-    { name = "Anvay", email = "anvatrive2324@gmail.com" }
-]
-requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Anvay", email = "anvatrive2324@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "mcp>=2.0,<3", "python-dotenv>=1.0"]
 
-dependencies = [
-    "langchain>=0.2.0",
-    "langchain-community>=0.2.0",
-    "langchain-chroma>=0.1.0",
-    "langchain-google-genai>=0.0.5",
-    "chromadb>=0.4.0",
-    "faiss-cpu>=1.7.4",
-    "sentence-transformers>=2.2.2",
-    "fastmcp>=0.0.5",
-    "mcp",
-    "mem0ai>=0.1.0",
-    "python-dotenv>=1.0.0",
-    "pydantic>=2.0.0",
-]
+[project.optional-dependencies]
+a2a = ["a2a-sdk[http-server]>=1.0,<2", "uvicorn>=0.30"]
+dev = ["agentfoundry[a2a]", "pytest>=8", "ruff>=0.6"]
 
-[tool.setuptools]
-package-dir = {"" = "src"}
+[project.scripts]
+foundry = "agentfoundry.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["*"]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.4.0",
-    "black>=23.0",
-    "flake8>=6.0.0",
-]
+[tool.setuptools.package-data]
+agentfoundry = ["report.html", "starter/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["B006", "ASYNC240", "ASYNC250"]

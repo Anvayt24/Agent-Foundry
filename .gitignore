@@ -1,11 +1,16 @@
 .env
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
 
+# run traces, bench results and the local store
+.foundry/
+
+# left over from 0.x
 /.mem0_chroma/
-/.rag_db/
-/src/agentfoundry.egg-info/
-/agentfoundry.egg-info/
 /rag_db/
-
 
